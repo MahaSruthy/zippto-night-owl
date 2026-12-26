@@ -58,3 +58,4 @@ for col, (n, t) in zip(st.columns(3), ((rs(m['Night']['store_per_order']), "stor
     col.markdown(f"<div class=step><div class=n>{n}</div><p>{t}</p></div>", unsafe_allow_html=True)
 c1, c2, c3 = st.columns(3)
 c1.page_link('pages/4_Decision_Lab.py', label="Try your own plan", icon=":material/tune:", width='stretch'); c2.page_link('pages/1_Analytics.py', label="See the analysis", icon=":material/bar_chart:", width='stretch'); c3.page_link('pages/3_AI_Assistant.py', label="Ask a question", icon=":material/forum:", width='stretch')
+st.html('<style>svg[aria-label^=Owl]{max-width:170px}</style>')
