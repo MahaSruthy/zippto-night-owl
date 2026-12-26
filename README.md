@@ -2,7 +2,7 @@
 
 Are late-night grocery orders making or losing money? **Losing: ₹21.52 per night order, ₹6.32 lakh over 8 weeks.** Bengaluru can turn a profit if everyone pays the ₹25 fee. Mumbai is close. Gurugram and Hyderabad are not.
 
-- **Live dashboard:** add your Streamlit link here
+- **Live dashboard:** [zippto-night-owl-iq.streamlit.app](https://zippto-night-owl-iq.streamlit.app)
 - **Report:** [reports/Report.pdf](reports/Report.pdf)
 - **CFO memo (1 page):** [reports/CFO_memo.pdf](reports/CFO_memo.pdf)
 - **Detailed analytics (all charts and tables):** [reports/Analytics.pdf](reports/Analytics.pdf)
