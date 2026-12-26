@@ -1,0 +1,46 @@
+﻿no,question,answer,query
+1,How many delivered orders are there after cleaning (all 16 weeks)?,"316,981 delivered orders",SELECT count(*) AS delivered_orders FROM fact_orders;
+2,"Net GMV (GMV minus refunds) by city since launch, ranked.","1. Bengaluru ₹32,123,771.74; 2. Mumbai ₹29,164,027.49; 3. Gurugram ₹17,017,372.66; 4. Hyderabad ₹16,815,852.52","SELECT rank() OVER (ORDER BY sum(gmv-refund_gmv) DESC) AS rank, city,
+       sum(gmv) AS gmv, sum(refund_gmv) AS refunds, sum(gmv-refund_gmv) AS net_gmv
+FROM fact_orders WHERE since_launch GROUP BY city ORDER BY rank;"
+3,Share of orders since launch that are night orders (%).,"16.89% (29,343 of 173,726)","SELECT count(*) FILTER (period='Night') AS night_orders, count(*) AS total_orders,
+       round(100.0*count(*) FILTER (period='Night')/count(*),2) AS night_share_pct
+FROM fact_orders WHERE since_launch;"
+4,Average order value (GMV) of night and of day orders since launch.,Night ₹475.08; Day ₹575.30,"SELECT period, count(*) AS orders, round(avg(gmv),2) AS aov
+FROM fact_orders WHERE since_launch GROUP BY period ORDER BY period DESC;"
+5,On-time % (delivered within the promised minutes) for night and day orders since launch.,Night 80.31%; Day 66.58%,"SELECT period, round(100.0*avg(on_time::INT),2) AS on_time_pct, round(avg(delivered_minutes),2) AS avg_minutes,
+       round(avg(promised_minutes),1) AS promised_minutes
+FROM fact_orders WHERE since_launch GROUP BY period ORDER BY period DESC;"
+6,Contribution margin per order for night and day orders since launch.,Night -₹21.52; Day ₹97.17,"-- Store cost is taken from store_nights (all 16 stores x 56 nights), so empty nights are charged too
+WITH o AS (SELECT period, count(*) AS orders, sum(net_revenue) AS net_revenue, sum(rider_cost) AS rider,
+                  sum(packaging_cost) AS packaging FROM fact_orders WHERE since_launch GROUP BY period),
+     s AS (SELECT 'Night' AS period, sum(store_cost) AS store FROM store_nights)
+SELECT period, orders, round(net_revenue/orders,2) AS net_revenue_per_order, round(rider/orders,2) AS rider_per_order,
+       round(packaging/orders,2) AS packaging_per_order, round(coalesce(store,0)/orders,2) AS store_per_order,
+       round((net_revenue-rider-packaging-coalesce(store,0))/orders,2) AS margin_per_order,
+       round(net_revenue-rider-packaging-coalesce(store,0),0) AS total_margin
+FROM o LEFT JOIN s USING (period) ORDER BY period DESC;"
+7,Which city has the most negative contribution margin per night order?,"Hyderabad, at -₹52.14 per night order","WITH o AS (SELECT city, count(*) AS night_orders, sum(margin_before_store) AS m
+           FROM fact_orders WHERE since_launch AND period='Night' GROUP BY city),
+     s AS (SELECT city, sum(store_cost) AS store, count(*) AS store_nights FROM store_nights GROUP BY city)
+SELECT city, night_orders, round(night_orders/store_nights,1) AS orders_per_store_night,
+       round(m/night_orders,2) AS margin_before_store, round(store/night_orders,2) AS store_cost_per_order,
+       round((m-store)/night_orders,2) AS margin_per_night_order, round(m-store,0) AS total_margin
+FROM o JOIN s USING (city) ORDER BY margin_per_night_order;"
+8,"Night repeat rate: of customers with a night order since launch, what % placed 2 or more?","85.72% (7,687 of 8,968 customers)","WITH u AS (SELECT customer_id, count(*) AS n FROM fact_orders WHERE since_launch AND period='Night' GROUP BY 1)
+SELECT count(*) AS night_customers, count(*) FILTER (n>=2) AS repeat_customers,
+       round(100.0*count(*) FILTER (n>=2)/count(*),2) AS night_repeat_rate_pct FROM u;"
+9,Refund rate (refunded GMV as % of GMV) for night and day orders since launch.,Night 2.72%; Day 1.81%,"-- Refund belongs to the period of the ORIGINAL order (refund rows are stamped 6 hours later)
+SELECT period, sum(gmv) AS gmv, sum(refund_gmv) AS refunded_gmv,
+       round(100.0*sum(refund_gmv)/sum(gmv),2) AS refund_rate_pct
+FROM fact_orders WHERE since_launch GROUP BY period ORDER BY period DESC;"
+10,How many duplicate order rows did you remove?,"3,702 rows","SELECT (SELECT count(*) FROM raw_orders) AS raw_rows, (SELECT count(*) FROM deduped_orders) AS rows_after,
+       (SELECT count(*)-count(DISTINCT order_id) FROM raw_orders) AS duplicate_rows_removed;"
+11,How many raw rows have timestamps in UTC?,"102,224 rows (30.0% of raw)","SELECT count(*) AS utc_rows, round(100.0*count(*)/(SELECT count(*) FROM raw_orders),1) AS pct_of_raw
+FROM raw_orders WHERE created_at LIKE '%Z';"
+12,"Experiment: night orders per assigned user in the free-delivery and control groups since launch, and the % lift.",Free delivery 0.7467; Control 0.6501; lift +14.85%,"WITH g AS (SELECT experiment_group, count(*) AS assigned_users, sum(night_orders) AS night_orders,
+                  sum(night_orders)/count(*) AS per_user FROM user_experiment GROUP BY 1)
+SELECT f.assigned_users AS free_users, f.night_orders AS free_night_orders, round(f.per_user,4) AS free_per_user,
+       c.assigned_users AS control_users, c.night_orders AS control_night_orders, round(c.per_user,4) AS control_per_user,
+       round(100.0*(f.per_user/c.per_user-1),2) AS lift_pct
+FROM g f JOIN g c ON f.experiment_group='free_delivery' AND c.experiment_group='control';"

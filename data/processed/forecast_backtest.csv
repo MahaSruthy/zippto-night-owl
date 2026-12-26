@@ -1,0 +1,5 @@
+model,wape
+Level x weekday,3.0743543881772037
+"Weekday mean, last 4 weeks",3.6843226002515674
+Same day last week,4.1760617248550815
+"Holt-Winters, damped",4.58574689026345

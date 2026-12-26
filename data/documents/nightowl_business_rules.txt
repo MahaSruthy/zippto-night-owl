@@ -1,0 +1,18 @@
+## Night and day | night, day, night order, day order, night window
+Night means orders placed from 00:00 up to, not including, 04:00 IST. Everything else is day. The order time decides, never the refund time.
+## Since launch | since launch, launch, week, weeks
+Since launch means orders on or after 28 September 2026, 00:00 IST. That is week 9 of 16. The data runs from 3 August to 22 November 2026.
+## Contribution margin | contribution margin, margin, contribution, profit, net revenue, unit economics
+Net revenue = 22% of (GMV minus discount) + delivery fee. Contribution margin = net revenue minus rider cost, ₹7 packaging and the night store cost share. Refunds are not in it, because the cost sheet leaves them out.
+## Night store cost | store cost, night store cost
+Each of the 16 night-enabled stores costs ₹2,300 a night on all 56 nights since launch. The cost is spread over that store's delivered orders that night.
+## Rider cost | rider, rider cost, delivery cost
+Rider cost per order depends on the hour: ₹58 from 00:00 to 03:59, ₹42 from 04:00 to 05:59, ₹34 from 06:00 to 21:59 and ₹42 from 22:00 to 23:59.
+## Net GMV and refunds | net gmv, refund, refund rate, gmv
+Net GMV is GMV minus refunds. Refund rate is refunded GMV as a % of GMV. A refund belongs to the period of its original order, because refund rows are stamped 6 hours later.
+## On-time | on-time, on time, late
+An order is on time when it is delivered within its promised minutes. Night orders are promised in 15 minutes and day orders in 10, so the two rates are not like for like.
+## Repeat rate | repeat, repeat rate
+Repeat rate is the % of customers who placed 2 or more orders in the selection. The night repeat rate counts night orders only.
+## Experiment | experiment, lift, control, free delivery
+From 28 September, 42,000 customers were split at random. The free-delivery group pays no night fee and the control group pays ₹25. Lift compares night orders per assigned customer, counting customers with no orders.

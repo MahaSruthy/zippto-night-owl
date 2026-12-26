@@ -1,0 +1,7 @@
+issue,rows_affected,fix,rows_before,rows_after
+City spellings,102359,"13 spellings (BLR, Bombay, Gurgaon, Hyd, lower case...) mapped to 4 cities; no row left unmapped, all match the store's city",340249,340249
+UTC and IST mixed,102224,"legacy_pos rows end in Z (UTC): added 5h30m. Left alone, 15,484 delivered orders sit on the wrong side of the night window",340249,340249
+Duplicate orders,3702,"Kept one row per order_id. Only 1,133 are exact copies; the rest differ in city spelling (1,794) or time format, and are identical once those are fixed",340249,336547
+Test orders,900,"is_test = True, all customer C_TEST_QA, GMV ₹1. 917 raw rows, 17 already gone as duplicates",336547,335647
+Refunds as negative rows,10005,"10,128 raw rows. Moved to a refund_gmv column on the original order. Refund rows are stamped 6 hours after the order, so 4,303 would fall in the wrong day/night bucket",335647,325642
+Cancelled orders,8661,"Not delivered, so excluded from all metrics",325642,316981
