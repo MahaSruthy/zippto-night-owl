@@ -12,9 +12,23 @@ Are late-night grocery orders making or losing money? **Losing: ₹21.52 per nig
 
 ## What makes it different
 
-- **896 windows.** The home page draws every store on every night as a window, lit if it made money. Only 141 are lit, and Gurugram and Hyderabad have one between them.
+- **A skyline made of data.** On the home page each building is a store and each window is one night, lit if it made money. Only 141 of 896 are lit, and Gurugram and Hyderabad have one between them.
 - **Decision Lab.** Change the fee, open cities, costs or refund treatment and see the 8 weeks replayed. The effect of the fee comes from the randomised experiment, not a guess.
 - **An assistant that answers "what if".** For example, "What if everyone pays and we only keep Bengaluru?"
+
+## Tech stack
+
+| Layer | Tools |
+|---|---|
+| Language | Python 3.13, SQL |
+| Data cleaning and SQL | DuckDB, pandas |
+| Storage | Parquet, CSV, JSON |
+| Statistics and experiment | SciPy, statsmodels, NumPy |
+| Forecast | Weekday pattern model in pandas, tested against Holt-Winters (statsmodels) |
+| Dashboard | Streamlit, Plotly, custom CSS and SVG |
+| AI assistant | Rule-based planner in Python with DuckDB tools; optional LLM through any OpenAI-compatible API |
+| Testing | pytest |
+| Hosting | GitHub, Streamlit Community Cloud |
 
 ## Project structure
 
@@ -76,4 +90,4 @@ python -m pytest
 
 A question becomes a plan, the plan calls a tool, and the tool runs SQL on the cleaned data. Each reply shows how it was worked out. The built-in planner needs no key and says so when it can't answer.
 
-To use a language model for planning, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and fill it in. Any OpenAI-compatible endpoint with tool calling works, including Ollama. If the model writes a number that no tool returned, its wording is dropped and the tool's own answer is shown.
+To use a language model for planning, create `.streamlit/secrets.toml` with `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY`. Any OpenAI-compatible endpoint with tool calling works, including Ollama. If the model writes a number that no tool returned, its wording is dropped and the tool's own answer is shown.
